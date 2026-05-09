@@ -54,10 +54,46 @@ Program działa jako klient TCP:
 4. Odczytuje `RESULT hits exact` lub `SOLVED attempts`.
 5. Kończy sesję przez `QUIT`.
 
+## Kompilacja
+
+### Wymagania
+
+- Kompilator z obsługą C++20 (`clang++` lub `g++`)
+- CMake
+- Asio standalone (`asio.hpp`) dostępne w ścieżce include
+
+Przykład instalacji na macOS (Homebrew):
+
+```bash
+brew install cmake asio
+```
+
+### Budowanie przez CMake (presety)
+
+```bash
+cmake --preset default
+cmake --build --preset default
+```
+
+Wersja zoptymalizowana:
+
+```bash
+cmake --preset release
+cmake --build --preset release
+```
+
+Po kompilacji binarka `breaklock_client` jest kopiowana do katalogu głównego projektu.
+
+### Budowanie bez CMake (alternatywnie)
+
+```bash
+clang++ -std=c++20 -O3 -Wall -Wextra -pedantic -I/opt/homebrew/include main.cpp -o breaklock_client
+```
+
 ## Uruchomienie
 
 ```bash
-./BreakLock 127.0.0.1 9000
+./breaklock_client 127.0.0.1 9000
 ```
 
 Argumenty:
